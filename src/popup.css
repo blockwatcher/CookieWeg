@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; }
+body { width: 270px; margin: 14px; font: 14px/1.4 system-ui, sans-serif; }
+h1 { font-size: 16px; margin: 0; overflow-wrap: anywhere; }
+p { margin: 4px 0 10px; }
+label { display: block; margin: 8px 0; }
+button { width: 100%; padding: 8px; font: inherit; cursor: pointer; }
+button.leise { border: 0; background: none; text-decoration: underline; }
+hr { border: 0; border-top: 1px solid #8886; margin: 12px 0; }
+.hinweis { font-size: 12px; opacity: 0.75; }

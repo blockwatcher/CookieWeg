@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "CookieWeg",
+  "description": "Lehnt Cookie-Banner automatisch ab, ohne Popups.",
+  "version": "0",
+  "minimum_chrome_version": "120",
+  "icons": { "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "permissions": ["storage", "scripting"],
+  "action": {
+    "default_title": "CookieWeg",
+    "default_popup": "popup.html",
+    "default_icon": { "48": "icons/48.png", "128": "icons/128.png" }
+  }
+}

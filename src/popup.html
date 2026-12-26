@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" />
+  <title>CookieWeg</title>
+  <link rel="stylesheet" href="popup.css" />
+  <h1 id="seite">CookieWeg</h1>
+  <p id="status"></p>
+  <label id="hierZeile"><input type="checkbox" id="hier" /> Auf dieser Seite aktiv</label>
+  <button id="anlernen">Übersehenes Banner anlernen</button>
+  <p class="hinweis" id="anlernHinweis">Danach im Banner auf „Ablehnen“ klicken. Esc bricht ab.</p>
+  <button id="vergessen" class="leise" hidden>Angelernten Knopf vergessen</button>
+  <hr />
+  <label><input type="checkbox" id="aktiv" /> CookieWeg eingeschaltet</label>
+  <label><input type="checkbox" id="notfalls" /> Akzeptieren, wenn Ablehnen nicht geht</label>
+  <p class="hinweis" id="neuladen" hidden>Gilt nach dem Neuladen der Seite. <a href="#" id="reload">Neu laden</a></p>
+  <script src="popup.js"></script>
+</html>
