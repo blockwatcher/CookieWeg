@@ -31,3 +31,7 @@ Feste eigene Regeln stehen in `src/eigene-regeln.js`.
 
 - „Zustimmen oder Abo“-Seiten (z. B. heise, Chefkoch) lassen sich nicht kostenlos ablehnen.
 - Mehrstufige Banner lassen sich nicht anlernen, gemerkt wird ein einzelner Klick.
+
+## Lizenz
+
+[MPL-2.0](LICENSE), wie autoconsent.
