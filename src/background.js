@@ -2,7 +2,7 @@ import { evalSnippets, filterCompactRules } from '@duckduckgo/autoconsent';
 import { EIGENE_REGELN } from './eigene-regeln.js';
 import { ausnahmeFuer, einstellungen, hostVon } from './gemeinsam.js';
 
-let regeln; // bleibt im Speicher, solange der Service Worker läuft
+let regeln; // bleibt im Speicher, solange der Hintergrund läuft
 const ladeRegeln = () => (regeln ??= fetch(chrome.runtime.getURL('regeln.json')).then((r) => r.json()));
 ladeRegeln(); // gleich beim Start, damit die erste Seite nicht wartet
 
@@ -73,7 +73,9 @@ async function merkeKnopf(msg, sender) {
 async function verarbeite(msg, sender) {
   const tabId = sender.tab.id;
   // documentId trifft genau das fragende Dokument, auch wenn der Tab inzwischen weiter ist.
-  const antworte = (antwort) => chrome.tabs.sendMessage(tabId, antwort, { documentId: sender.documentId });
+  // Firefox kennt documentId erst ab Version 153, davor bleibt nur der Frame.
+  const { documentId, frameId } = sender;
+  const antworte = (antwort) => chrome.tabs.sendMessage(tabId, antwort, documentId ? { documentId } : { frameId });
 
   switch (msg.type) {
     case 'init':
@@ -84,7 +86,7 @@ async function verarbeite(msg, sender) {
       const func = Object.hasOwn(evalSnippets, msg.snippetId) && evalSnippets[msg.snippetId];
       if (!func) return;
       const [r] = await chrome.scripting.executeScript({
-        target: { tabId, documentIds: [sender.documentId] },
+        target: { tabId, ...(documentId ? { documentIds: [documentId] } : { frameIds: [frameId] }) },
         world: 'MAIN',
         func,
       });
